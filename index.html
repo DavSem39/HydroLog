@@ -179,5 +179,46 @@
   </select>
 </label>
 
+<!-- Language selector -->
+<button
+  id="change-language"
+  type="button"
+  class="button secondary"
+  style="position:fixed;top:12px;right:100px;z-index:100"
+>
+  🌐 Idioma
+</button>
+
+<!-- Language selection dialog -->
+<dialog id="language-dialog" class="language-dialog">
+  <div class="language-inner">
+
+    <h2>HydroLog</h2>
+
+    <h3>Choose your writing language</h3>
+
+    <p>
+      Escolha o idioma de escrita<br>
+      Elige el idioma de escritura
+    </p>
+
+    <div class="language-choices">
+
+      <button type="button" data-language-choice="pt">
+        🇵🇹 Português
+      </button>
+
+      <button type="button" data-language-choice="en">
+        🇬🇧 English
+      </button>
+
+      <button type="button" data-language-choice="es">
+        🇪🇸 Español
+      </button>
+
+    </div>
+  </div>
+</dialog>
+
 </body>
 </html>
