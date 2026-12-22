@@ -10,4 +10,16 @@ const labels={pt:{title:'RELATÓRIO DIÁRIO DE OPERAÇÕES',project:'Projeto',cl
 
 const translateButton=document.createElement('button');translateButton.type='button';translateButton.className='button secondary';translateButton.textContent='Traduzir texto livre (se suportado)';$('report-refresh').after(translateButton);translateButton.onclick=async()=>{const p=project();if(!p)return toast('Seleciona um projeto');translateButton.disabled=true;translateButton.textContent='A traduzir localmente…';try{const target=$('export-language').value||'en';const current=$('report-text').value;const lines=current.split('\n');let changed=0,failed=0;for(let i=0;i<lines.length;i++){const line=lines[i];const colon=line.indexOf(': ');if(colon<0)continue;const prefix=line.slice(0,colon+2),value=line.slice(colon+2);if(!value||value==='-'||/^(\d|\d{4}-\d{2}-\d{2})/.test(value))continue;const known=['Work performed','Trabajo realizado','Result','Resultado','Issues','Incidencias','Next action','Próxima acción','Weather','Meteorología','Sea conditions','Estado del mar','Safety / environment','Seguridad / medio ambiente','Next day plan','Plan para el día siguiente','Notes','Notas'];if(!known.includes(line.slice(0,colon)))continue;const r=await translateFreeText(value,target);if(r.translated){lines[i]=prefix+r.text;changed++}else failed++}if(changed)$('report-text').value=lines.join('\n');$('translation-status').textContent=failed?`Traduzidos ${changed} campos. ${failed} campos mantidos no idioma original: navegador sem modelo local compatível. Revê o relatório.`:`${changed} campos traduzidos localmente. Revê o relatório.`}catch(e){toast('Tradução indisponível: '+e.message)}finally{translateButton.disabled=false;translateButton.textContent='Traduzir texto livre (se suportado)'}};
 
-const userLanguageKey='hydrolog-writing-language-v1';function chooseLanguage(lang){localStorage.setItem(userLanguageKey,lang);setInterfaceLanguage(lang);$('language-dialog').close();$('export-language').value=lang;report();}document.querySelectorAll('[data-language-choice]').forEach(b=>b.addEventListener('click',()=>chooseLanguage(b.dataset.languageChoice)));$('change-language').onclick=()=>$('language-dialog').showModal();const savedLanguage=localStorage.getItem(userLanguageKey);if(['pt','en','es'].includes(savedLanguage)){setInterfaceLanguage(savedLanguage);$('export-language').value=savedLanguage}else{$('language-dialog').showModal()}
+const userLanguageKey='hydrolog-writing-language-v1';
+function chooseLanguage(lang){
+ if(!['pt','en','es'].includes(lang))return;
+ localStorage.setItem(userLanguageKey,lang);
+ setInterfaceLanguage(lang);
+ $('language-dialog').close();
+ $('export-language').value=lang;
+ report();
+}
+document.querySelectorAll('[data-language-choice]').forEach(b=>b.addEventListener('click',()=>chooseLanguage(b.dataset.languageChoice)));
+$('change-language').onclick=()=>$('language-dialog').showModal();
+// Mandatory on EVERY app load, even if a language was previously selected.
+$('language-dialog').showModal();

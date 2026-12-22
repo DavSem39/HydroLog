@@ -56,7 +56,7 @@
     <header class="topbar">
       <div class="mobile-brand"><span class="mini-mark" aria-hidden="true">≈</span><strong>HydroLog<span>.</span></strong></div>
       <span class="topbar-caption">O teu diário de campo</span>
-      <span id="connection-status" class="connection-status" role="status"><span class="status-dot"></span>A preparar</span>
+      <button id="change-language" type="button" class="button secondary">🌐 Idioma</button><span id="connection-status" class="connection-status" role="status"><span class="status-dot"></span>A preparar</span>
     </header>
 
     <main id="main-content">
@@ -92,10 +92,10 @@
       </section>
 
       <section id="view-report" class="view-section" aria-labelledby="report-title" hidden>
-        <div class="section-heading"><div><p class="eyebrow">DO DIÁRIO PARA O PROJETO</p><h2 id="report-title">Progress Report</h2><p class="muted" id="report-scope">Relatório do projeto e dia selecionados.</p></div><button id="report-refresh" class="button secondary" type="button">Preparar relatório em inglês</button></div>
-        <p id="translation-status" class="translation-status" role="status" aria-live="polite"></p><a id="translation-connect" class="button secondary" target="_top" hidden>Ligar DeepL</a><div class="report-layout">
-          <section class="panel report-panel"><div class="report-paper-heading"><span class="document-tag">DAILY OPERATIONS REPORT</span><span class="document-tag soft">PRÉ-VISUALIZAÇÃO</span></div><label class="sr-only" for="report-text">Texto do relatório</label><textarea id="report-text" class="report-text" readonly placeholder="Seleciona um projeto e um dia para preparar o relatório."></textarea></section>
-          <aside class="report-actions"><section class="panel"><p class="eyebrow">PRONTO PARA UTILIZAR</p><h3>Exportar o dia</h3><p class="muted">Copia o texto para o Progress Report ou guarda um ficheiro.</p><button id="copy-report" class="button primary full-width" type="button"><svg class="icon"><use href="#i-copy"/></svg>Copiar relatório</button><div class="export-buttons"><button id="export-docx" class="button secondary full-width" type="button"><span><b>Word</b><small>Documento editável · .docx</small></span><svg class="icon"><use href="#i-download"/></svg></button><button id="export-txt" class="button secondary full-width" type="button"><span><b>Texto</b><small>Texto simples · .txt</small></span><svg class="icon"><use href="#i-download"/></svg></button><button id="export-csv" class="button secondary full-width" type="button"><span><b>Excel / CSV</b><small>Registos em tabela · .csv</small></span><svg class="icon"><use href="#i-download"/></svg></button><button id="print-report" class="button ghost full-width" type="button">Imprimir / guardar PDF</button></div><div id="download-area" class="download-area" aria-live="polite"></div></section><div class="quiet-note"><svg class="icon"><use href="#i-report"/></svg><p id="report-language-note">Preenche em português. Ao preparar o relatório, os textos deste dia são enviados ao DeepL para tradução para inglês. O original mantém-se no dispositivo. Revê os termos técnicos antes de enviar.</p></div></aside>
+        <div class="section-heading"><div><p class="eyebrow">DO DIÁRIO PARA O PROJETO</p><h2 id="report-title">Progress Report</h2><p class="muted" id="report-scope">Relatório do projeto e dia selecionados.</p></div><button id="report-refresh" class="button secondary" type="button">Preparar relatório</button></div>
+        <p id="translation-status" class="translation-status" role="status" aria-live="polite"></p><a id="translation-connect" class="button secondary" target="_top" hidden>Tradução local</a><div class="report-layout">
+          <section class="panel report-panel"><div class="report-paper-heading"><span class="document-tag">DAILY OPERATIONS REPORT</span><span class="document-tag soft">PRÉ-VISUALIZAÇÃO</span></div><label class="sr-only" for="report-text">Texto do relatório</label><textarea id="report-text" class="report-text" placeholder="Seleciona um projeto e um dia para preparar o relatório."></textarea></section>
+          <aside class="report-actions"><section class="panel"><p class="eyebrow">PRONTO PARA UTILIZAR</p><h3>Exportar o dia</h3><p class="muted">Copia o texto para o Progress Report ou guarda um ficheiro.</p><button id="copy-report" class="button primary full-width" type="button"><svg class="icon"><use href="#i-copy"/></svg>Copiar relatório</button><label class="export-language-label" for="export-language">Idioma do relatório / Report language / Idioma del informe<select id="export-language"><option value="pt">Português</option><option value="en">English</option><option value="es">Español</option></select></label><div class="export-buttons"><button id="export-docx" class="button secondary full-width" type="button"><span><b>Word</b><small>Documento editável · .docx</small></span><svg class="icon"><use href="#i-download"/></svg></button><button id="export-txt" class="button secondary full-width" type="button"><span><b>Texto</b><small>Texto simples · .txt</small></span><svg class="icon"><use href="#i-download"/></svg></button><button id="export-csv" class="button secondary full-width" type="button"><span><b>Excel</b><small>Tabela formatada · .xlsx</small></span><svg class="icon"><use href="#i-download"/></svg></button><button id="print-report" class="button ghost full-width" type="button">Imprimir / guardar PDF</button></div><div id="download-area" class="download-area" aria-live="polite"></div></section><div class="quiet-note"><svg class="icon"><use href="#i-report"/></svg><p id="report-language-note">O idioma do relatório é independente do idioma de escrita. A tradução livre só funciona em navegadores compatíveis; revê sempre o texto antes de exportar.</p></div></aside>
         </div>
       </section>
 
@@ -166,59 +166,5 @@
   </div>
   <div id="print-area" aria-hidden="true"><pre id="print-content"></pre></div>
   <noscript><div class="noscript">O HydroLog precisa de JavaScript ativo para guardar registos e preparar os relatórios.</div></noscript>
-</body>
-</html>
-
-  <noscript><div class="noscript">O HydroLog precisa de JavaScript ativo para guardar registos e preparar os relatórios.</div></noscript>
-<label for="export-language" style="display:block;padding:12px">
-  Idioma de exportação / Export language / Idioma de exportación
-  <select id="export-language">
-    <option value="pt">Português</option>
-    <option value="en">English</option>
-    <option value="es">Español</option>
-  </select>
-</label>
-
-<!-- Language selector -->
-<button
-  id="change-language"
-  type="button"
-  class="button secondary"
-  style="position:fixed;top:12px;right:100px;z-index:100"
->
-  🌐 Idioma
-</button>
-
-<!-- Language selection dialog -->
-<dialog id="language-dialog" class="language-dialog">
-  <div class="language-inner">
-
-    <h2>HydroLog</h2>
-
-    <h3>Choose your writing language</h3>
-
-    <p>
-      Escolha o idioma de escrita<br>
-      Elige el idioma de escritura
-    </p>
-
-    <div class="language-choices">
-
-      <button type="button" data-language-choice="pt">
-        🇵🇹 Português
-      </button>
-
-      <button type="button" data-language-choice="en">
-        🇬🇧 English
-      </button>
-
-      <button type="button" data-language-choice="es">
-        🇪🇸 Español
-      </button>
-
-    </div>
-  </div>
-</dialog>
-
-</body>
+<dialog id="language-dialog" class="language-dialog" aria-labelledby="language-title"><div class="language-inner"><div class="language-logo">≈ HydroLog<span>.</span></div><h2 id="language-title">Choose your writing language<br><small>Escolha o idioma de escrita · Elige el idioma de escritura</small></h2><p>Choose the language for menus, forms and daily entries.</p><div class="language-choices"><button type="button" data-language-choice="pt">🇵🇹 Português</button><button type="button" data-language-choice="en">🇬🇧 English</button><button type="button" data-language-choice="es">🇪🇸 Español</button></div></div></dialog></body>
 </html>
