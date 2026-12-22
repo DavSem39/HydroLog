@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102d3a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="HydroLog">
+  <meta name="description" content="O diário de campo para hidrografia, dragagens e instalação de equipamentos. Regista o dia e prepara o Progress Report.">
+  <title>HydroLog · Diário de operações</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-log" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2m6 2V2M9 9h6m-6 4h6m-6 4h4"/></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8m-8 4h6"/></symbol>
+    <symbol id="i-project" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8zm0 1h18"/></symbol>
+    <symbol id="i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m15 4 5 5M4 20l5-1L21 7a2.1 2.1 0 0 0-3-3L6 16z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-1-9 7 7 0 0 1 13-1 5 5 0 0 1 0 10M12 13v8m-3-3 3 3 3-3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6zM8 12l3 3 5-6"/></symbol>
+  </defs></svg>
+
+  <aside class="sidebar" aria-label="Navegação principal">
+    <a class="brand" href="#" aria-label="HydroLog, diário de operações">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M7 25c7-8 19-8 26 0M11 29c5-5 13-5 18 0M16 33c2-2 6-2 8 0M20 6v14"/><circle cx="20" cy="9" r="3"/></svg></span>
+      <span><strong>HydroLog<span class="brand-dot">.</span></strong><small>Diário de operações</small></span>
+    </a>
+    <p class="sidebar-eyebrow">ÁREA DE TRABALHO</p>
+    <nav class="desktop-nav">
+      <button class="nav-item active" data-view="entries" type="button" aria-current="page"><svg class="icon"><use href="#i-log"/></svg><span>Registos</span></button>
+      <button class="nav-item" data-view="report" type="button"><svg class="icon"><use href="#i-report"/></svg><span>Relatório</span></button>
+      <button class="nav-item" data-view="projects" type="button"><svg class="icon"><use href="#i-project"/></svg><span>Projetos</span></button>
+      <button class="nav-item" data-view="data" type="button"><svg class="icon"><use href="#i-data"/></svg><span>Dados</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sonar-graphic" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+      <p>Do trabalho no terreno<br>ao relatório do projeto.</p>
+      <span class="version-label">HIDROGRAFIA · DRAGAGENS</span>
+    </div>
+  </aside>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="mobile-brand"><span class="mini-mark" aria-hidden="true">≈</span><strong>HydroLog<span>.</span></strong></div>
+      <span class="topbar-caption">O teu diário de campo</span>
+      <span id="connection-status" class="connection-status" role="status"><span class="status-dot"></span>A preparar</span>
+    </header>
+
+    <main id="main-content">
+      <div class="page-heading">
+        <div><p class="eyebrow">UM REGISTO. UM DIA. UM PROJETO.</p><h1>Diário de operações</h1><p class="heading-description">Hidrografia, dragagens e equipamentos — organizados no mesmo lugar.</p></div>
+        <div class="heading-symbol" aria-hidden="true"><svg viewBox="0 0 80 80"><path d="M10 58c17-17 43-17 60 0M20 65c11-10 29-10 40 0M30 72c6-5 14-5 20 0M40 9v32M29 22h22"/><circle cx="40" cy="11" r="4"/></svg></div>
+      </div>
+
+      <section class="context-bar" aria-label="Projeto e data de trabalho">
+        <label class="context-project" for="project-select"><span>PROJETO ATIVO</span><select id="project-select"><option value="">Selecionar projeto</option></select></label>
+        <label class="context-day" for="day"><span>DIA DE TRABALHO</span><input id="day" type="date" aria-label="Dia de trabalho"></label>
+        <button id="edit-project" class="icon-button context-edit" type="button" title="Editar projeto ativo" aria-label="Editar projeto ativo"><svg class="icon"><use href="#i-edit"/></svg></button>
+      </section>
+
+      <section id="view-entries" class="view-section" aria-labelledby="entries-title">
+        <div class="metrics" aria-label="Resumo do dia">
+          <div class="metric-card"><div><span class="metric-label">Atividades registadas</span><strong id="metric-count">0</strong><span class="metric-caption">neste dia</span></div><span class="metric-icon"><svg class="icon"><use href="#i-log"/></svg></span></div>
+          <div class="metric-card"><div><span class="metric-label">Tempo registado</span><strong id="metric-hours">0 h</strong><span class="metric-caption">soma das atividades</span></div><span class="metric-icon"><svg class="icon"><use href="#i-clock"/></svg></span></div>
+          <div class="metric-card"><div><span class="metric-label">Por concluir</span><strong id="metric-open">0</strong><span class="metric-caption">atividades em aberto</span></div><span class="metric-icon metric-icon-amber"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+        </div>
+        <div class="entries-layout">
+          <section class="panel activities-panel">
+            <div class="panel-heading"><div><p class="eyebrow">REGISTO DE CAMPO</p><h2 id="entries-title">Atividades do dia</h2></div><button id="new-entry" class="button primary" type="button"><svg class="icon"><use href="#i-plus"/></svg><span>Nova atividade</span></button></div>
+            <div id="entry-list" class="entry-list" aria-live="polite">
+              <div class="empty-state"><span class="empty-icon"><svg class="icon"><use href="#i-log"/></svg></span><h3>O teu dia começa aqui</h3><p>Cria um projeto no separador Projetos.<br>Depois, adiciona a primeira atividade.</p><span class="empty-footnote">Cada registo ajuda a preparar o Progress Report.</span></div>
+            </div>
+          </section>
+          <aside class="day-aside">
+            <section class="panel day-panel"><span class="section-icon"><svg class="icon"><use href="#i-report"/></svg></span><p class="eyebrow">CONTEXTO DO DIA</p><h2>O que importa<br>ficar registado.</h2><p class="muted">Condições de trabalho, segurança e plano para o dia seguinte.</p><div id="day-notes-preview" class="day-notes-preview"></div><button id="day-notes-edit" class="button secondary full-width" type="button">Resumo do dia</button></section>
+            <div class="quiet-note"><svg class="icon"><use href="#i-check"/></svg><p>Regista o resultado e as pendências de cada trabalho. O relatório reúne o que introduzires.</p></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="view-report" class="view-section" aria-labelledby="report-title" hidden>
+        <div class="section-heading"><div><p class="eyebrow">DO DIÁRIO PARA O PROJETO</p><h2 id="report-title">Progress Report</h2><p class="muted" id="report-scope">Relatório do projeto e dia selecionados.</p></div><button id="report-refresh" class="button secondary" type="button">Preparar relatório em inglês</button></div>
+        <p id="translation-status" class="translation-status" role="status" aria-live="polite"></p><a id="translation-connect" class="button secondary" target="_top" hidden>Ligar DeepL</a><div class="report-layout">
+          <section class="panel report-panel"><div class="report-paper-heading"><span class="document-tag">DAILY OPERATIONS REPORT</span><span class="document-tag soft">PRÉ-VISUALIZAÇÃO</span></div><label class="sr-only" for="report-text">Texto do relatório</label><textarea id="report-text" class="report-text" readonly placeholder="Seleciona um projeto e um dia para preparar o relatório."></textarea></section>
+          <aside class="report-actions"><section class="panel"><p class="eyebrow">PRONTO PARA UTILIZAR</p><h3>Exportar o dia</h3><p class="muted">Copia o texto para o Progress Report ou guarda um ficheiro.</p><button id="copy-report" class="button primary full-width" type="button"><svg class="icon"><use href="#i-copy"/></svg>Copiar relatório</button><div class="export-buttons"><button id="export-docx" class="button secondary full-width" type="button"><span><b>Word</b><small>Documento editável · .docx</small></span><svg class="icon"><use href="#i-download"/></svg></button><button id="export-txt" class="button secondary full-width" type="button"><span><b>Texto</b><small>Texto simples · .txt</small></span><svg class="icon"><use href="#i-download"/></svg></button><button id="export-csv" class="button secondary full-width" type="button"><span><b>Excel / CSV</b><small>Registos em tabela · .csv</small></span><svg class="icon"><use href="#i-download"/></svg></button><button id="print-report" class="button ghost full-width" type="button">Imprimir / guardar PDF</button></div><div id="download-area" class="download-area" aria-live="polite"></div></section><div class="quiet-note"><svg class="icon"><use href="#i-report"/></svg><p id="report-language-note">Preenche em português. Ao preparar o relatório, os textos deste dia são enviados ao DeepL para tradução para inglês. O original mantém-se no dispositivo. Revê os termos técnicos antes de enviar.</p></div></aside>
+        </div>
+      </section>
+
+      <section id="view-projects" class="view-section" aria-labelledby="projects-title" hidden>
+        <div class="section-heading"><div><p class="eyebrow">CADA OBRA NO SEU LUGAR</p><h2 id="projects-title">Os teus projetos</h2><p class="muted">Define os dados que acompanham os teus relatórios.</p></div><button id="new-project" class="button primary" type="button"><svg class="icon"><use href="#i-plus"/></svg>Novo projeto</button></div>
+        <div id="project-list" class="project-list"><div class="panel empty-state"><span class="empty-icon"><svg class="icon"><use href="#i-project"/></svg></span><h3>Começa pelo projeto</h3><p>Adiciona o nome da obra, embarcação e responsável.<br>Os registos ficam organizados por projeto e por dia.</p></div></div>
+      </section>
+
+      <section id="view-data" class="view-section" aria-labelledby="data-title" hidden>
+        <div class="section-heading"><div><p class="eyebrow">OS TEUS REGISTOS, CONTIGO</p><h2 id="data-title">Dados e instalação</h2><p class="muted">Protege o teu trabalho e prepara o acesso no iPhone.</p></div></div>
+        <div class="data-grid">
+          <section class="panel data-card"><span class="section-icon"><svg class="icon"><use href="#i-shield"/></svg></span><h3>Cópia de segurança</h3><p class="muted">Os registos são guardados neste navegador ou aplicação, neste dispositivo. Não existe sincronização automática entre dispositivos.</p><p class="muted">Guarda uma cópia JSON nos Ficheiros ou no iCloud Drive. É essa cópia que permite restaurar o teu diário noutro dispositivo.</p><button id="backup-export" class="button primary full-width" type="button"><svg class="icon"><use href="#i-download"/></svg>Guardar cópia de segurança</button><div id="backup-download-area" class="download-area" aria-live="polite"></div><label class="file-import-label" for="backup-import">Restaurar ou importar ficheiro JSON<input id="backup-import" type="file" accept=".json,application/json"></label><p class="field-hint">Aceita cópias do HydroLog e registos do diário de obra anterior.</p></section>
+          <section class="panel data-card"><span class="section-icon"><svg class="icon"><use href="#i-data"/></svg></span><h3>Armazenamento local</h3><p id="data-count" class="data-count"></p><p class="muted">Se apagares os dados do site ou mudares de dispositivo, precisarás da tua cópia de segurança.</p><div id="storage-status" class="info-box" role="status">A verificar o armazenamento…</div><button id="persist-data" class="button secondary full-width" type="button">Pedir armazenamento persistente</button><p class="field-hint">A disponibilidade depende do navegador. Mantém também uma cópia de segurança.</p></section>
+          <section class="panel data-card install-card"><span class="section-icon"><svg class="icon"><use href="#i-plus"/></svg></span><h3>No ecrã principal do iPhone</h3><ol class="install-steps"><li><span>1</span><p>Abre o endereço desta aplicação no <strong>Safari</strong>.</p></li><li><span>2</span><p>Toca em <strong>Partilhar</strong> e em <strong>Adicionar ao ecrã principal</strong>.</p></li><li><span>3</span><p>Mantém <strong>Abrir como aplicação web</strong> ativo, se aparecer, e toca em <strong>Adicionar</strong>.</p></li></ol><p class="field-hint">Abre o novo ícone uma primeira vez com ligação à Internet para preparar o acesso offline.</p></section>
+          <section class="panel data-card" id="offline-card"><span class="section-icon"><svg class="icon"><use href="#i-cloud"/></svg></span><h3>Disponível sem Internet</h3><p class="muted">Prepara a aplicação enquanto tens ligação. Depois, podes registar atividades e gerar relatórios mesmo sem rede.</p><div id="offline-status" class="info-box" role="status">A verificar a disponibilidade offline…</div><button id="prepare-offline" class="button secondary full-width" type="button">Preparar acesso offline</button><p class="field-hint">Antes de sair para o terreno, abre o ícone no ecrã principal e confirma que a preparação foi concluída.</p></section>
+        </div>
+      </section>
+      <footer class="app-footer"><span>HydroLog</span><span>O registo de hoje. A memória do projeto. · v1.1.1</span><a href="./licenses/NOTICE.txt" target="_blank" rel="noopener">Licenças</a></footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Navegação principal móvel">
+    <button class="nav-item active" data-view="entries" type="button" aria-current="page"><svg class="icon"><use href="#i-log"/></svg><span>Registos</span></button>
+    <button class="nav-item" data-view="report" type="button"><svg class="icon"><use href="#i-report"/></svg><span>Relatório</span></button>
+    <button class="nav-item" data-view="projects" type="button"><svg class="icon"><use href="#i-project"/></svg><span>Projetos</span></button>
+    <button class="nav-item" data-view="data" type="button"><svg class="icon"><use href="#i-data"/></svg><span>Dados</span></button>
+  </nav>
+
+  <dialog id="entry-dialog" class="form-dialog" aria-labelledby="entry-dialog-title">
+    <form id="entry-form">
+      <div class="dialog-heading"><div><p class="eyebrow">REGISTO DE CAMPO</p><h2 id="entry-dialog-title">Atividade</h2></div><button class="icon-button" type="button" data-close="entry-dialog" aria-label="Fechar atividade"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <div class="dialog-body">
+        <input type="hidden" name="id"><input type="hidden" name="project_id">
+        <div class="form-grid"><label>Data<input name="date" type="date" required></label><label>Estado<select name="status"><option value="in_progress">Em curso</option><option value="completed">Concluído</option><option value="pending">Pendente</option><option value="blocked">Bloqueado</option></select></label></div>
+        <label>Tipo de atividade<select name="category"><option value="survey">Levantamento hidrográfico</option><option value="dredging">Acompanhamento de dragagem</option><option value="installation">Instalação de equipamentos</option><option value="calibration">Calibração e testes</option><option value="processing">Processamento e controlo de qualidade</option><option value="maintenance">Manutenção e resolução de avarias</option><option value="standby">Espera / interrupção</option><option value="meeting">Reunião / coordenação</option><option value="other">Outra atividade</option></select></label>
+        <label>Trabalho realizado <span class="required-mark">*</span><textarea name="description" rows="3" maxlength="10000" required placeholder="O que fizeste e com que objetivo?"></textarea><span class="field-hint">Escreve em português. O texto será traduzido para inglês ao preparar o relatório.</span></label>
+        <div class="form-grid"><label>Início<input name="start_time" type="time"></label><label>Fim<input name="end_time" type="time"></label></div>
+        <label class="checkbox-label"><input name="ends_next_day" type="checkbox"><span>Terminou no dia seguinte</span></label>
+        <label>Duração manual (min)<input name="duration_minutes" type="number" min="0" max="1440" step="1" inputmode="numeric" placeholder="Ex.: 90"><span class="field-hint">Preenche apenas quando não indicares as horas de início e fim.</span></label>
+        <div class="form-grid"><label>Equipamentos<input name="equipment" maxlength="1000" placeholder="Sonda, GNSS, IMU, software…"></label><label>Local / zona<input name="location" maxlength="500" placeholder="Área, embarcação ou instalação"></label></div>
+        <label>Resultado<textarea name="result" rows="2" maxlength="8000" placeholder="O que ficou concluído ou verificado?"></textarea></label>
+        <details class="form-details"><summary>Problemas, quantidades e referências<span>Opcional</span></summary><div class="details-content"><label>Problemas / limitações<textarea name="issues" rows="2" maxlength="8000" placeholder="Avarias, atrasos ou dificuldades"></textarea></label><label>Próxima ação<textarea name="next_action" rows="2" maxlength="2000" placeholder="O que falta fazer?"></textarea></label><div class="form-grid quantity-grid"><label>Quantidade<input name="quantity" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label><label>Unidade<input name="unit" maxlength="40" list="quantity-units" placeholder="m³, m², linhas…"></label></div><datalist id="quantity-units"><option value="m³"><option value="m²"><option value="m"><option value="km"><option value="linhas"><option value="equipamentos"><option value="ficheiros"></datalist><label>Referência / ficheiros<input name="reference" maxlength="1000" placeholder="Nome de ficheiro, levantamento, desenho…"></label><label>Notas adicionais<textarea name="notes" rows="2" maxlength="8000"></textarea></label></div></details>
+        <p class="form-error" id="entry-error" role="alert" hidden></p>
+      </div>
+      <div class="dialog-footer"><button id="entry-delete" class="button danger-ghost" type="button" hidden>Eliminar</button><div class="footer-actions"><button class="button secondary" type="button" data-close="entry-dialog">Cancelar</button><button class="button primary" type="submit">Guardar atividade</button></div></div>
+    </form>
+  </dialog>
+
+  <dialog id="project-dialog" class="form-dialog" aria-labelledby="project-dialog-title">
+    <form id="project-form">
+      <div class="dialog-heading"><div><p class="eyebrow">DADOS DO PROJETO</p><h2 id="project-dialog-title">Projeto</h2></div><button class="icon-button" type="button" data-close="project-dialog" aria-label="Fechar projeto"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <div class="dialog-body"><input type="hidden" name="id"><label>Nome do projeto <span class="required-mark">*</span><input name="name" required maxlength="200" placeholder="Nome da obra / contrato"></label><label>Cliente<input name="client" maxlength="200" placeholder="Nome do cliente"></label><div class="form-grid"><label>Local<input name="site" maxlength="250" placeholder="Porto, zona ou país"></label><label>Embarcação / instalação<input name="vessel" maxlength="200" placeholder="Nome ou identificação"></label></div><label>Responsável pelo registo<input name="author" maxlength="200" placeholder="Nome e função"></label><div class="form-grid"><label>Fuso horário<input name="timezone" value="Europe/Lisbon" maxlength="80" placeholder="Europe/Lisbon" required></label><label>Idioma do relatório<input value="Inglês (tradução do português)" readonly aria-readonly="true"><input type="hidden" name="report_language" value="en"></label></div><p class="field-hint">As horas referem-se ao fuso horário do projeto. Os registos ficam em português; os relatórios são preparados em inglês.</p><p class="form-error" id="project-error" role="alert" hidden></p></div>
+      <div class="dialog-footer"><div class="footer-actions"><button class="button secondary" type="button" data-close="project-dialog">Cancelar</button><button class="button primary" type="submit">Guardar projeto</button></div></div>
+    </form>
+  </dialog>
+
+  <dialog id="daily-dialog" class="form-dialog" aria-labelledby="daily-dialog-title">
+    <form id="daily-form">
+      <div class="dialog-heading"><div><p class="eyebrow">CONTEXTO DO DIA</p><h2 id="daily-dialog-title">Resumo do dia</h2></div><button class="icon-button" type="button" data-close="daily-dialog" aria-label="Fechar resumo"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <div class="dialog-body"><p class="form-intro">Acrescenta o contexto que deve acompanhar as atividades no relatório diário.</p><label>Condições meteorológicas<input name="weather" maxlength="1000" placeholder="Vento, visibilidade, precipitação…"></label><label>Estado do mar / condições de água<input name="sea_state" maxlength="1000" placeholder="Ondulação, corrente, maré…"></label><label>Segurança / ambiente<textarea name="safety" rows="3" maxlength="8000" placeholder="Observações, medidas ou ocorrências"></textarea></label><label>Plano para o dia seguinte<textarea name="next_day_plan" rows="3" maxlength="8000" placeholder="Prioridades e trabalhos previstos"></textarea></label><label>Notas do dia<textarea name="notes" rows="3" maxlength="8000"></textarea></label><p class="field-hint">Preenche em português. Estas notas serão incluídas no relatório em inglês.</p><p class="form-error" id="daily-error" role="alert" hidden></p></div>
+      <div class="dialog-footer"><div class="footer-actions"><button class="button secondary" type="button" data-close="daily-dialog">Cancelar</button><button class="button primary" type="submit">Guardar resumo</button></div></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="boot-state" class="boot-state" role="status" aria-live="polite">
+    <div class="boot-card"><span class="boot-mark" aria-hidden="true"><svg viewBox="0 0 80 80"><path d="M10 58c17-17 43-17 60 0M20 65c11-10 29-10 40 0M30 72c6-5 14-5 20 0M40 9v32M29 22h22"/><circle cx="40" cy="11" r="4"/></svg></span><p class="eyebrow">O TEU DIÁRIO DE CAMPO</p><h2>A abrir o HydroLog</h2><p id="boot-message">A preparar a aplicação e os teus registos…</p><span class="boot-progress" aria-hidden="true"></span><button id="retry-boot" class="button primary" type="button" hidden>Tentar novamente</button></div>
+  </div>
+  <div id="print-area" aria-hidden="true"><pre id="print-content"></pre></div>
+  <noscript><div class="noscript">O HydroLog precisa de JavaScript ativo para guardar registos e preparar os relatórios.</div></noscript>
+</body>
+</html>
